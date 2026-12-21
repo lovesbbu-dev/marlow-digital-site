@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Marlow Digital — Full-Service Digital Agency</title>
+    <meta
+      name="description"
+      content="International full-service digital agency for video production, digital marketing, social media, branding, web development, AI automation, and e-commerce."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#070908" />
+
+    <!-- OpenGraph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Marlow Digital" />
+    <meta property="og:title" content="Marlow Digital — Full-Service Digital Agency" />
+    <meta
+      property="og:description"
+      content="Video production, digital marketing, social media, branding, website development, AI automation, and e-commerce built for international businesses."
+    />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Marlow Digital — Full-Service Digital Agency" />
+    <meta
+      name="twitter:description"
+      content="Video production, digital marketing, social media, branding, website development, AI automation, and e-commerce built for international businesses."
+    />
+
+    <!-- Favicon (self-contained inline SVG) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070908'/%3E%3Cpath d='M7 23V9h3.4l5.6 8.2L21.6 9H25v14h-3.2v-8.3L16 23h-.1l-5.7-8.3V23H7Z' fill='%2310b981'/%3E%3C/svg%3E"
+    />
+
+    <!-- Google Fonts: Plus Jakarta Sans (display), DM Sans (body), JetBrains Mono (tabular numerals) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Marlow Digital",
+        "description": "International full-service digital agency delivering video production, digital marketing, social media management, branding, website development, AI automation solutions, and e-commerce solutions.",
+        "email": "hello@marlowdigital.com",
+        "areaServed": "Worldwide",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Digital Agency Services",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Video Editing & Production" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Digital Marketing" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Social Media Management" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Branding & Graphic Design" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website Development" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Automation Solutions" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "E-commerce Solutions" } }
+          ]
+        }
+      }
+    </script>
+
+    <link rel="stylesheet" href="/src/index.css" />
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Top Navigation Bar (Strict 3-Zone Contract) -->
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-wordmark">Marlow Digital</a>
+
+        <nav class="desktop-nav" aria-label="Primary navigation">
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#portfolio" class="nav-link">Portfolio</a>
+          <a href="#about" class="nav-link">About</a>
+          <a href="#testimonials" class="nav-link">Reviews</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contact" class="btn btn-primary btn-sm desktop-cta" data-focus-contact>Start a Project</a>
+          <button
+            type="button"
+            class="mobile-menu-btn"
+            id="mobile-menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <div class="mobile-drawer-backdrop" data-close-drawer></div>
+      <nav class="mobile-drawer-panel" aria-label="Mobile navigation">
+        <div class="mobile-drawer-links">
+          <a href="#services" class="mobile-nav-link" data-close-drawer>Services</a>
+          <a href="#portfolio" class="mobile-nav-link" data-close-drawer>Portfolio</a>
+          <a href="#about" class="mobile-nav-link" data-close-drawer>About</a>
+          <a href="#testimonials" class="mobile-nav-link" data-close-drawer>Reviews</a>
+          <a href="#contact" class="mobile-nav-link" data-close-drawer>Contact</a>
+        </div>
+        <div class="mobile-drawer-actions">
+          <a href="#contact" class="btn btn-primary btn-block" data-close-drawer data-focus-contact>Start a Project</a>
+          <a href="#" class="btn btn-outline btn-block" id="drawer-whatsapp-link" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+        </div>
+      </nav>
+    </div>
+
+    <main id="main-content">
+      <!-- Hero Section -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-media" aria-hidden="true">
+          <img
+            id="hero-image"
+            src=""
+            alt=""
+            class="hero-img"
+            decoding="async"
+            fetchpriority="high"
+            referrerpolicy="no-referrer"
+          />
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="container hero-content">
+          <p class="eyebrow reveal">Full-Service Digital Agency · Working Worldwide</p>
+          <h1 id="hero-title" class="hero-title reveal">
+            Digital craft that connects brand, media, and modern technology.
+          </h1>
+          <p class="hero-subtitle reveal">
+            We partner with growing businesses across time zones to produce film and design,
+            build fast websites and online stores, run disciplined marketing campaigns, and
+            automate repetitive operations.
+          </p>
+
+          <div class="hero-cta-row reveal">
+            <a href="#contact" class="btn btn-primary" data-focus-contact>Start a Project</a>
+            <a href="#services" class="btn btn-ghost">Explore Services</a>
+          </div>
+        </div>
+
+        <div class="container hero-pillars reveal" aria-label="Core disciplines">
+          <div class="pillar-item">
+            <span class="pillar-index">01</span>
+            <div>
+              <h2 class="pillar-title">Creative &amp; Film</h2>
+              <p class="pillar-desc">Video editing, motion, and brand identity systems</p>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-index">02</span>
+            <div>
+              <h2 class="pillar-title">Growth &amp; Social</h2>
+              <p class="pillar-desc">Digital marketing and consistent social publishing</p>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-index">03</span>
+            <div>
+              <h2 class="pillar-title">Web &amp; Commerce</h2>
+              <p class="pillar-desc">Responsive websites and streamlined online stores</p>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-index">04</span>
+            <div>
+              <h2 class="pillar-title">AI &amp; Automation</h2>
+              <p class="pillar-desc">Practical workflows that remove manual overhead</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section class="section section-alt" id="services" aria-labelledby="services-title">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-kicker">Services</p>
+            <h2 id="services-title" class="section-title">
+              Seven connected disciplines under one roof.
+            </h2>
+            <p class="section-lead">
+              Engage a single capability for a focused launch, or combine creative, engineering,
+              and growth under one clear point of contact.
+            </p>
+          </div>
+
+          <div class="services-grid" id="services-grid"></div>
+        </div>
+      </section>
+
+      <!-- Portfolio / Capability Showcase Section -->
+      <section class="section" id="portfolio" aria-labelledby="portfolio-title">
+        <div class="container">
+          <div class="section-header-row reveal">
+            <div>
+              <p class="section-kicker">Portfolio · Concept Studies</p>
+              <h2 id="portfolio-title" class="section-title">
+                Representative work across every discipline.
+              </h2>
+              <p class="section-lead">
+                These concept studies illustrate our process, visual standard, and deliverable
+                structure without fabricated client names or unverified metrics.
+              </p>
+            </div>
+
+            <div class="filter-bar" role="tablist" aria-label="Filter portfolio studies">
+              <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-filter="all">
+                All Work
+              </button>
+              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="video-brand">
+                Video &amp; Brand
+              </button>
+              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="web-commerce">
+                Web &amp; Commerce
+              </button>
+              <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="marketing-ai">
+                Marketing &amp; AI
+              </button>
+            </div>
+          </div>
+
+          <div class="portfolio-grid" id="portfolio-grid"></div>
+        </div>
+      </section>
+
+      <!-- About Us Section -->
+      <section class="section section-alt" id="about" aria-labelledby="about-title">
+        <div class="container">
+          <div class="about-split">
+            <div class="about-media reveal">
+              <img
+                id="about-image"
+                src=""
+                alt="Minimalist international design studio desk with cinema camera and sketchbook"
+                class="about-img"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
+              />
+            </div>
+
+            <div class="about-copy reveal">
+              <p class="section-kicker">About Marlow Digital</p>
+              <h2 id="about-title" class="section-title">
+                Built around plain language, thoughtful craft, and reliable delivery.
+              </h2>
+              <p class="body-text">
+                Marlow Digital brings creative direction, performance marketing, front-end
+                engineering, and practical workflow automation together in one lean international
+                practice. Instead of passing your project across disconnected vendors, you work
+                directly with the specialists planning and building the work.
+              </p>
+              <p class="body-text">
+                We favor durable fundamentals over short-lived hype: crisp storytelling, fast
+                mobile-first code, transparent scopes, and clean file handoffs you fully own.
+              </p>
+
+              <dl class="about-facts">
+                <div>
+                  <dt>Working Model</dt>
+                  <dd>Remote-first collaboration across international time zones</dd>
+                </div>
+                <div>
+                  <dt>Project Ownership</dt>
+                  <dd>Organized source files, clean markup, and clear documentation</dd>
+                </div>
+                <div>
+                  <dt>Direct Communication</dt>
+                  <dd>Email, WhatsApp, and milestone check-ins without agency layers</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="process-band reveal">
+            <div class="process-header">
+              <p class="section-kicker">How We Work</p>
+              <h3 class="process-heading">A calm, structured path from brief to launch.</h3>
+            </div>
+            <div class="process-grid" id="process-grid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Client Testimonials / Honest Verified Reviews Section -->
+      <section class="section" id="testimonials" aria-labelledby="reviews-title">
+        <div class="container">
+          <div class="section-header-row reveal">
+            <div>
+              <p class="section-kicker">Client Reviews</p>
+              <h2 id="reviews-title" class="section-title">
+                No fabricated quotes. Only verified feedback.
+              </h2>
+              <p class="section-lead">
+                We keep this space reserved for genuine reviews from completed engagements.
+                Below are the standards we ask every client to evaluate upon handoff.
+              </p>
+            </div>
+            <div class="section-header-cta">
+              <button type="button" class="btn btn-outline" id="open-review-modal">
+                Share Project Feedback
+              </button>
+            </div>
+          </div>
+
+          <div class="reviews-grid" id="reviews-grid"></div>
+
+          <div class="local-reviews-container" id="local-reviews-container" hidden>
+            <div class="local-reviews-header">
+              <h3 class="local-reviews-title">Submitted Feedback Preview</h3>
+              <p class="local-reviews-note">
+                Stored locally in your browser until you publish verified reviews directly to your site.
+              </p>
+            </div>
+            <div class="local-reviews-list" id="local-reviews-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+        <div class="container">
+          <div class="contact-layout">
+            <div class="contact-info reveal">
+              <p class="section-kicker">Contact</p>
+              <h2 id="contact-title" class="section-title">
+                Tell us what you are planning to build or improve.
+              </h2>
+              <p class="body-text">
+                Share a brief summary of your project, preferred timeline, or the service you need.
+                You can submit the form to prepare a formatted email or WhatsApp message, or reach
+                us directly using the channels below.
+              </p>
+
+              <div class="contact-channels">
+                <a
+                  href="#"
+                  id="contact-whatsapp-btn"
+                  class="channel-card channel-card-primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div class="channel-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                    </svg>
+                  </div>
+                  <div class="channel-body">
+                    <span class="channel-label">WhatsApp Direct</span>
+                    <span class="channel-value" id="display-whatsapp">+1 (555) 019-2834</span>
+                  </div>
+                  <span class="channel-action" aria-hidden="true">Message</span>
+                </a>
+
+                <div class="channel-card">
+                  <div class="channel-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="2" y="4" width="20" height="16" rx="2"/>
+                      <path d="m22 7-10 6L2 7"/>
+                    </svg>
+                  </div>
+                  <div class="channel-body">
+                    <span class="channel-label">Email Inquiry</span>
+                    <a href="#" id="contact-email-link" class="channel-value channel-email-link">hello@marlowdigital.com</a>
+                  </div>
+                  <button type="button" class="btn-inline" id="copy-email-btn">Copy</button>
+                </div>
+              </div>
+
+              <div class="contact-meta">
+                <span id="contact-regions">Serving businesses internationally across time zones</span>
+                <span aria-hidden="true">·</span>
+                <span id="contact-response">Typical reply within one business day</span>
+              </div>
+            </div>
+
+            <div class="contact-form-wrap reveal">
+              <form id="contact-form" class="contact-form" novalidate>
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="contact-name">Full Name</label>
+                    <input
+                      type="text"
+                      id="contact-name"
+                      name="name"
+                      autocomplete="name"
+                      placeholder="Your name"
+                      required
+                    />
+                    <span class="field-error" id="error-name" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="contact-email">Work Email</label>
+                    <input
+                      type="email"
+                      id="contact-email"
+                      name="email"
+                      autocomplete="email"
+                      placeholder="you@company.com"
+                      required
+                    />
+                    <span class="field-error" id="error-email" role="alert"></span>
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-field">
+                    <label for="contact-service">Primary Service</label>
+                    <select id="contact-service" name="service" required>
+                      <option value="">Select a service</option>
+                    </select>
+                    <span class="field-error" id="error-service" role="alert"></span>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="contact-timeline">Target Timeline (Optional)</label>
+                    <select id="contact-timeline" name="timeline">
+                      <option value="">Flexible / Undecided</option>
+                      <option value="Immediate (1–2 weeks)">Immediate (1–2 weeks)</option>
+                      <option value="Next 30 days">Next 30 days</option>
+                      <option value="Within 2–3 months">Within 2–3 months</option>
+                      <option value="Ongoing monthly support">Ongoing monthly support</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-field">
+                  <label for="contact-message">Project Overview</label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows="5"
+                    placeholder="Briefly describe your goals, deliverables, or existing website link..."
+                    required
+                  ></textarea>
+                  <span class="field-error" id="error-message" role="alert"></span>
+                </div>
+
+                <div class="form-submit-row">
+                  <button type="submit" class="btn btn-primary btn-block">Prepare Inquiry</button>
+                  <p class="form-disclaimer">
+                    Static site privacy: your details stay on your device until you choose to send via email or WhatsApp.
+                  </p>
+                </div>
+              </form>
+
+              <div class="form-success" id="form-success" hidden tabindex="-1">
+                <div class="success-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </div>
+                <h3 class="success-title">Your inquiry is ready to send.</h3>
+                <p class="success-desc" id="success-summary"></p>
+                <div class="success-actions">
+                  <a href="#" id="send-via-email" class="btn btn-primary">Send via Email</a>
+                  <a href="#" id="send-via-whatsapp" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>
+                </div>
+                <button type="button" class="btn-inline success-reset" id="reset-contact-form">
+                  Edit inquiry details
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#top" class="brand-wordmark">Marlow Digital</a>
+            <p class="footer-tagline">
+              Full-service digital agency for film, brand identity, web engineering,
+              marketing, e-commerce, and workflow automation.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Navigation</h3>
+            <ul class="footer-links">
+              <li><a href="#services">Services</a></li>
+              <li><a href="#portfolio">Portfolio</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#testimonials">Reviews</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Services</h3>
+            <ul class="footer-links">
+              <li><a href="#services" data-select-service="video-production">Video Editing &amp; Production</a></li>
+              <li><a href="#services" data-select-service="website-development">Website Development</a></li>
+              <li><a href="#services" data-select-service="digital-marketing">Digital Marketing</a></li>
+              <li><a href="#services" data-select-service="branding-design">Branding &amp; Graphic Design</a></li>
+              <li><a href="#services" data-select-service="ai-automation">AI Automation Solutions</a></li>
+              <li><a href="#services" data-select-service="ecommerce">E-commerce Solutions</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading">Direct Contact</h3>
+            <ul class="footer-links">
+              <li><a href="#" id="footer-email-link">hello@marlowdigital.com</a></li>
+              <li><a href="#" id="footer-whatsapp-link" target="_blank" rel="noopener noreferrer">WhatsApp Message</a></li>
+              <li><a href="#contact" data-focus-contact>Start a Project</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p class="footer-copy">
+            &copy; <span id="current-year"></span> Marlow Digital. All rights reserved.
+          </p>
+          <a href="#top" class="footer-top-link">Back to top</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Subtle Floating WhatsApp Quick Action -->
+    <a
+      href="#"
+      id="floating-whatsapp"
+      class="floating-whatsapp"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Contact Marlow Digital on WhatsApp"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>WhatsApp</span>
+    </a>
+
+    <!-- Portfolio Detail Modal -->
+    <div class="modal" id="study-modal" role="dialog" aria-modal="true" aria-labelledby="study-modal-title" hidden>
+      <div class="modal-backdrop" data-close-study></div>
+      <div class="modal-panel">
+        <button type="button" class="modal-close" aria-label="Close case study details" data-close-study>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+        <div id="study-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Client Feedback Modal -->
+    <div class="modal" id="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-modal-title" hidden>
+      <div class="modal-backdrop" data-close-review></div>
+      <div class="modal-panel modal-panel-sm">
+        <button type="button" class="modal-close" aria-label="Close feedback form" data-close-review>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+
+        <p class="section-kicker">Client Feedback</p>
+        <h3 id="review-modal-title" class="modal-title">Share your experience</h3>
+        <p class="modal-lead">
+          Worked with Marlow Digital? Submit your note below to preview it locally or send it directly for verified publication.
+        </p>
+
+        <form id="review-form" class="contact-form" novalidate>
+          <div class="form-field">
+            <label for="review-name">Your Name</label>
+            <input type="text" id="review-name" required placeholder="Full name" />
+            <span class="field-error" id="error-review-name" role="alert"></span>
+          </div>
+          <div class="form-field">
+            <label for="review-company">Role &amp; Company</label>
+            <input type="text" id="review-company" required placeholder="e.g., Operations Lead, Northwind Supply" />
+            <span class="field-error" id="error-review-company" role="alert"></span>
+          </div>
+          <div class="form-field">
+            <label for="review-service">Service Delivered</label>
+            <select id="review-service" required></select>
+          </div>
+          <div class="form-field">
+            <label for="review-quote">Your Feedback</label>
+            <textarea
+              id="review-quote"
+              rows="4"
+              required
+              placeholder="Share what went well during scope, execution, and handoff..."
+            ></textarea>
+            <span class="field-error" id="error-review-quote" role="alert"></span>
+          </div>
+          <div class="form-actions-inline">
+            <button type="submit" class="btn btn-primary">Save Local Preview</button>
+            <a href="#" id="review-email-send" class="btn btn-outline">Send via Email</a>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="/src/index.ts"></script>
+  </body>
+</html>
