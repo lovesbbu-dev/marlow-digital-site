@@ -1,0 +1,61 @@
+{
+  "entities": {
+    "AdminMarker": {
+      "title": "Admin Marker",
+      "description": "Read-only document created manually in Firebase Console to grant admin privileges. Clients cannot write to this collection.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 160 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Verified customer profile document. Role is locked to customer on client creation; admin status requires a matching /admins/{uid} document.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "company": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["customer"] },
+        "emailVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "emailVerified", "createdAt", "updatedAt"]
+    },
+    "ContactInquiry": {
+      "title": "Contact Inquiry",
+      "description": "Public website contact form inquiry managed by verified admins in Firestore.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "service": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "timeline": { "type": "string", "maxLength": 80 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "status": { "type": "string", "enum": ["New", "In Review", "Replied", "Archived"] },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "email", "service", "timeline", "message", "status", "ownerId", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Manually provisioned admin authorization records (client read own only, never writable by clients)."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Registered customer profiles isolated to the verified owner or verified admin."
+    },
+    "/contactInquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/ContactInquiry" },
+      "description": "Website contact form submissions writable publicly with strict validation and manageable only by admins."
+    }
+  }
+}

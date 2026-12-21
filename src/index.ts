@@ -1,5 +1,7 @@
-import { AGENCY_CONFIG, buildMailtoUrl, buildWhatsAppUrl } from './config';
+import { AGENCY_CONFIG, buildMailtoUrl } from './config';
 import {
+  AFFILIATE_PICKS,
+  GUMROAD_PRODUCTS,
   MEDIA,
   PORTFOLIO_STUDIES,
   PROCESS_STEPS,
@@ -9,6 +11,11 @@ import {
   type PortfolioStudy,
   type ServiceId,
 } from './data';
+import { initAuthUi } from './authUi';
+import { submitInquiryToFirestore } from './firebaseAuth';
+import { isFirebaseConfigured } from './firebase';
+import { initPlatform } from './platform';
+import { addInquiry, getSettings } from './store';
 
 interface LocalReview {
   id: string;
@@ -20,6 +27,20 @@ interface LocalReview {
 }
 
 const REVIEWS_STORAGE_KEY = 'marlow_digital_feedback_previews_v1';
+let lastFocusedElement: HTMLElement | null = null;
+
+function isValidLocalReview(value: unknown): value is LocalReview {
+  if (!value || typeof value !== 'object') return false;
+  const r = value as Record<string, unknown>;
+  return (
+    typeof r.id === 'string' &&
+    typeof r.name === 'string' &&
+    typeof r.company === 'string' &&
+    typeof r.service === 'string' &&
+    typeof r.quote === 'string' &&
+    typeof r.createdAt === 'string'
+  );
+}
 
 function escapeHtml(value: string): string {
   return value
@@ -100,13 +121,22 @@ function getGraphicSvg(type: 'marketing' | 'social'): string {
 }
 
 function wireConfigLinks(): void {
-  const defaultWaUrl = buildWhatsAppUrl(
-    `Hello ${AGENCY_CONFIG.brandName}, I would like to discuss a digital project.`
-  );
-  const defaultMailUrl = buildMailtoUrl(
-    `Project inquiry — ${AGENCY_CONFIG.brandName}`,
-    'Hello,\n\nI would like to discuss a project with your team.\n\nBest regards,'
-  );
+  const s = getSettings();
+  const brand = s.brandName || AGENCY_CONFIG.brandName;
+  const email = s.email || AGENCY_CONFIG.email;
+  const waDigits = (s.whatsappNumber || AGENCY_CONFIG.whatsappNumber).replace(/\D/g, '');
+  const waDisplay = s.whatsappDisplay || AGENCY_CONFIG.whatsappDisplay;
+
+  const defaultWaUrl = `https://wa.me/${waDigits}?text=${encodeURIComponent(
+    `Hello ${brand}, I would like to discuss a digital project.`
+  )}`;
+  const defaultMailUrl = `mailto:${email}?subject=${encodeURIComponent(
+    `Project inquiry — ${brand}`
+  )}&body=${encodeURIComponent('Hello,\n\nI would like to discuss a project with your team.\n\nBest regards,')}`;
+
+  document.querySelectorAll<HTMLElement>('[data-brand-text]').forEach((el) => {
+    el.textContent = brand;
+  });
 
   const heroImg = document.getElementById('hero-image') as HTMLImageElement | null;
   if (heroImg) {
@@ -131,25 +161,25 @@ function wireConfigLinks(): void {
   });
 
   const displayWa = document.getElementById('display-whatsapp');
-  if (displayWa) displayWa.textContent = AGENCY_CONFIG.whatsappDisplay;
+  if (displayWa) displayWa.textContent = waDisplay;
 
   const emailLink = document.getElementById('contact-email-link') as HTMLAnchorElement | null;
   if (emailLink) {
     emailLink.href = defaultMailUrl;
-    emailLink.textContent = AGENCY_CONFIG.email;
+    emailLink.textContent = email;
   }
 
   const footerEmail = document.getElementById('footer-email-link') as HTMLAnchorElement | null;
   if (footerEmail) {
     footerEmail.href = defaultMailUrl;
-    footerEmail.textContent = AGENCY_CONFIG.email;
+    footerEmail.textContent = email;
   }
 
   const regions = document.getElementById('contact-regions');
-  if (regions) regions.textContent = AGENCY_CONFIG.serviceRegions;
+  if (regions) regions.textContent = s.serviceRegions || AGENCY_CONFIG.serviceRegions;
 
   const response = document.getElementById('contact-response');
-  if (response) response.textContent = AGENCY_CONFIG.responseExpectation;
+  if (response) response.textContent = s.responseExpectation || AGENCY_CONFIG.responseExpectation;
 
   const yearEl = document.getElementById('current-year');
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
@@ -244,6 +274,81 @@ function renderPortfolio(filter: PortfolioCategory): void {
   });
 }
 
+function renderProducts(): void {
+  const grid = document.getElementById('products-grid');
+  if (!grid) return;
+
+  const productCards = GUMROAD_PRODUCTS.map((item) => {
+    const mediaHtml = item.imageUrl
+      ? `
+        <div class="gumroad-media">
+          <img
+            src="${escapeHtml(item.imageUrl)}"
+            alt="${escapeHtml(item.imageAlt ?? item.name)}"
+            loading="lazy"
+            referrerpolicy="no-referrer"
+          />
+        </div>
+      `
+      : '';
+
+    const variantClass = item.imageUrl
+      ? 'gumroad-card gumroad-card-featured reveal'
+      : 'gumroad-card gumroad-card-typographic reveal';
+
+    return `
+      <article class="${variantClass}">
+        ${mediaHtml}
+        <div class="gumroad-body">
+          <div class="gumroad-top">
+            <span class="gumroad-index">${escapeHtml(item.index)}</span>
+            <span class="gumroad-price">${escapeHtml(item.price)}</span>
+          </div>
+          <h3 class="gumroad-title">${escapeHtml(item.name)}</h3>
+          <p class="gumroad-desc">${escapeHtml(item.description)}</p>
+          <div class="gumroad-footer">
+            <a
+              href="${escapeHtml(item.url)}"
+              class="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Buy on Gumroad
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join('');
+
+  const affiliateCards = AFFILIATE_PICKS.map(
+    (pick) => `
+      <article class="gumroad-card gumroad-card-affiliate reveal">
+        <div class="gumroad-affiliate-content">
+          <span class="gumroad-affiliate-label">${escapeHtml(pick.label)}</span>
+          <h3 class="gumroad-title">${escapeHtml(pick.name)}</h3>
+          <p class="gumroad-desc">${escapeHtml(pick.description)}</p>
+        </div>
+        <div class="gumroad-affiliate-action">
+          <p class="gumroad-price-note">${escapeHtml(pick.priceText)}</p>
+          <a
+            href="${escapeHtml(pick.url)}"
+            class="btn btn-outline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ${escapeHtml(pick.ctaLabel)}
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </article>
+    `
+  ).join('');
+
+  grid.innerHTML = productCards + affiliateCards;
+}
+
 function renderProcess(): void {
   const grid = document.getElementById('process-grid');
   if (!grid) return;
@@ -279,8 +384,8 @@ function loadLocalReviews(): LocalReview[] {
   try {
     const raw = window.localStorage.getItem(REVIEWS_STORAGE_KEY);
     if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter(isValidLocalReview) : [];
   } catch {
     return [];
   }
@@ -334,9 +439,9 @@ function openStudyModal(study: PortfolioStudy): void {
     ? `<div class="study-modal-media"><img src="${study.image}" alt="${escapeHtml(study.imageAlt)}" referrerpolicy="no-referrer" /></div>`
     : `<div class="study-modal-media"><div class="graphic-canvas">${getGraphicSvg(study.graphicType ?? 'marketing')}</div></div>`;
 
-  const waUrl = buildWhatsAppUrl(
-    `Hello ${AGENCY_CONFIG.brandName}, I am interested in a project similar to "${study.title}" (${study.discipline}).`
-  );
+  const waUrl = `https://wa.me/${(getSettings().whatsappNumber || AGENCY_CONFIG.whatsappNumber).replace(/\D/g, '')}?text=${encodeURIComponent(
+    `Hello ${getSettings().brandName || AGENCY_CONFIG.brandName}, I am interested in a project similar to "${study.title}" (${study.discipline}).`
+  )}`;
 
   content.innerHTML = `
     <p class="section-kicker">${escapeHtml(study.discipline)} · ${escapeHtml(study.studyNote)}</p>
@@ -373,6 +478,7 @@ function openStudyModal(study: PortfolioStudy): void {
     </div>
   `;
 
+  lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   modal.hidden = false;
   document.body.classList.add('modal-open');
   const closeBtn = modal.querySelector<HTMLButtonElement>('.modal-close');
@@ -388,6 +494,8 @@ function closeModal(modalId: string): void {
     document.getElementById('review-modal')?.hidden !== false
   ) {
     document.body.classList.remove('modal-open');
+    lastFocusedElement?.focus({ preventScroll: true });
+    lastFocusedElement = null;
   }
 }
 
@@ -441,6 +549,13 @@ function initHeaderAndDrawer(): void {
     el.addEventListener('click', () => setDrawerOpen(false));
   });
 
+  // Prevent scroll lock remaining stuck if resized from mobile to desktop while drawer is open
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 960 && toggle?.getAttribute('aria-expanded') === 'true') {
+      setDrawerOpen(false);
+    }
+  });
+
   // Active nav highlight via IntersectionObserver
   const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.desktop-nav .nav-link'));
   const sections = navLinks
@@ -477,13 +592,34 @@ function initContactForm(): void {
   const copyEmailBtn = document.getElementById('copy-email-btn');
 
   copyEmailBtn?.addEventListener('click', async () => {
-    const original = copyEmailBtn.textContent ?? 'Copy';
+    const original = 'Copy';
+    let copied = false;
     try {
-      await navigator.clipboard.writeText(AGENCY_CONFIG.email);
-      copyEmailBtn.textContent = 'Copied';
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(AGENCY_CONFIG.email);
+        copied = true;
+      }
     } catch {
-      copyEmailBtn.textContent = AGENCY_CONFIG.email;
+      copied = false;
     }
+
+    if (!copied) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = AGENCY_CONFIG.email;
+        temp.setAttribute('readonly', '');
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        copied = document.execCommand('copy');
+        document.body.removeChild(temp);
+      } catch {
+        copied = false;
+      }
+    }
+
+    copyEmailBtn.textContent = copied ? 'Copied' : 'Use link';
     window.setTimeout(() => {
       copyEmailBtn.textContent = original;
     }, 2000);
@@ -497,6 +633,18 @@ function initContactForm(): void {
     if (input) input.classList.toggle('invalid', Boolean(message));
     if (err) err.textContent = message;
   };
+
+  // Clear inline validation errors as soon as the user updates a field
+  [
+    ['contact-name', 'error-name'],
+    ['contact-email', 'error-email'],
+    ['contact-service', 'error-service'],
+    ['contact-message', 'error-message'],
+  ].forEach(([inputId, errId]) => {
+    const field = document.getElementById(inputId);
+    field?.addEventListener('input', () => setFieldError(inputId, errId, ''));
+    field?.addEventListener('change', () => setFieldError(inputId, errId, ''));
+  });
 
   form.addEventListener('submit', (event) => {
     event.preventDefault();
@@ -565,10 +713,45 @@ function initContactForm(): void {
       message,
     ].join('\n');
 
-    sendEmailEl.href = buildMailtoUrl(`Project Inquiry: ${serviceLabel} — ${name}`, formattedBody);
-    sendWaEl.href = buildWhatsAppUrl(`Hello ${AGENCY_CONFIG.brandName},\n\n${formattedBody}`);
+    const s = getSettings();
+    const waDigits = (s.whatsappNumber || AGENCY_CONFIG.whatsappNumber).replace(/\D/g, '');
+    const emailTo = s.email || AGENCY_CONFIG.email;
+    const brand = s.brandName || AGENCY_CONFIG.brandName;
 
-    summaryEl.textContent = `Prepared for ${name} regarding ${serviceLabel} (${timeline}). Choose email or WhatsApp below to send your brief directly.`;
+    // Save inquiry directly into the Owner Console inbox (local backup)
+    addInquiry({
+      name,
+      email,
+      service: serviceLabel,
+      timeline,
+      message,
+    });
+
+    // When Firebase is configured, persist directly to Firestore for admin management
+    let firestoreNote = 'Saved to your local Workspace Inbox';
+    if (isFirebaseConfigured) {
+      submitInquiryToFirestore({ name, email, service: serviceLabel, timeline, message })
+        .then((res) => {
+          if (res.saved) {
+            summaryEl.textContent = `Submitted to Firestore and prepared for ${name} regarding ${serviceLabel} (${timeline}). You can also send directly via email or WhatsApp below.`;
+          } else if (res.error) {
+            summaryEl.textContent = `Saved locally on this device (cloud inbox unavailable right now). Prepared for ${name} regarding ${serviceLabel} (${timeline}). Choose email or WhatsApp below.`;
+          }
+        })
+        .catch(() => {
+          summaryEl.textContent = `Saved locally on this device (cloud inbox unavailable right now). Prepared for ${name} regarding ${serviceLabel} (${timeline}). Choose email or WhatsApp below.`;
+        });
+      firestoreNote = 'Submitting to Firestore';
+    }
+
+    sendEmailEl.href = `mailto:${emailTo}?subject=${encodeURIComponent(
+      `Project Inquiry: ${serviceLabel} — ${name}`
+    )}&body=${encodeURIComponent(formattedBody)}`;
+    sendWaEl.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(
+      `Hello ${brand},\n\n${formattedBody}`
+    )}`;
+
+    summaryEl.textContent = `${firestoreNote} and prepared for ${name} regarding ${serviceLabel} (${timeline}). Choose email or WhatsApp below to send your brief directly.`;
 
     form.hidden = true;
     successPanel.hidden = false;
@@ -591,6 +774,7 @@ function initReviewModal(): void {
 
   openBtn?.addEventListener('click', () => {
     if (!modal) return;
+    lastFocusedElement = openBtn;
     modal.hidden = false;
     document.body.classList.add('modal-open');
     const nameInput = document.getElementById('review-name') as HTMLInputElement | null;
@@ -672,9 +856,17 @@ function initReviewModal(): void {
   });
 }
 
+function safeMatchMedia(query: string): boolean {
+  try {
+    return typeof window.matchMedia === 'function' && window.matchMedia(query).matches;
+  } catch {
+    return false;
+  }
+}
+
 function initScrollReveals(): void {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced || !('IntersectionObserver' in window)) return;
+  const prefersReduced = safeMatchMedia('(prefers-reduced-motion: reduce)');
+  if (prefersReduced || typeof IntersectionObserver === 'undefined') return;
 
   document.documentElement.classList.add('js-reveal');
   const elements = document.querySelectorAll<HTMLElement>('.reveal');
@@ -792,17 +984,138 @@ function initGlobalListeners(): void {
   });
 }
 
+function dismissLoader(): void {
+  const loader = document.getElementById('app-loader');
+  if (!loader) return;
+  window.setTimeout(() => {
+    loader.classList.add('done');
+    window.setTimeout(() => loader.remove(), 420);
+  }, 260);
+}
+
+function initSubtle3DTilt(): void {
+  const finePointer = safeMatchMedia('(hover: hover) and (pointer: fine)');
+  const reduced = safeMatchMedia('(prefers-reduced-motion: reduce)');
+  if (!finePointer || reduced) return;
+
+  document.addEventListener('pointermove', (event) => {
+    const target = event.target as HTMLElement | null;
+    const card = target?.closest<HTMLElement>('.service-card, .portfolio-card');
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    const x = (event.clientX - rect.left) / rect.width - 0.5;
+    const y = (event.clientY - rect.top) / rect.height - 0.5;
+    card.style.transform = `perspective(900px) rotateX(${(-y * 3.5).toFixed(2)}deg) rotateY(${(x * 3.5).toFixed(2)}deg) translateY(-2px)`;
+  });
+
+  document.addEventListener(
+    'pointerleave',
+    (event) => {
+      const el = event.target as HTMLElement | null;
+      if (el?.matches?.('.service-card, .portfolio-card')) {
+        el.style.transform = '';
+      }
+    },
+    true
+  );
+}
+
+function showRuntimeErrorBanner(message: string): void {
+  dismissLoader();
+  const existing = document.getElementById('runtime-error-banner');
+  if (existing) return;
+
+  const banner = document.createElement('div');
+  banner.id = 'runtime-error-banner';
+  banner.className = 'runtime-error-banner';
+  banner.setAttribute('role', 'alert');
+
+  const textWrap = document.createElement('div');
+  const title = document.createElement('strong');
+  title.textContent = 'Part of the page ran into an error';
+  const desc = document.createElement('p');
+  desc.textContent = message;
+  textWrap.appendChild(title);
+  textWrap.appendChild(desc);
+
+  const actions = document.createElement('div');
+  actions.className = 'runtime-error-actions';
+
+  const reloadBtn = document.createElement('button');
+  reloadBtn.type = 'button';
+  reloadBtn.className = 'btn btn-primary btn-xs';
+  reloadBtn.textContent = 'Reload';
+  reloadBtn.addEventListener('click', () => window.location.reload());
+
+  const closeBtn = document.createElement('button');
+  closeBtn.type = 'button';
+  closeBtn.className = 'btn btn-outline btn-xs';
+  closeBtn.textContent = 'Dismiss';
+  closeBtn.addEventListener('click', () => banner.remove());
+
+  actions.appendChild(reloadBtn);
+  actions.appendChild(closeBtn);
+  banner.appendChild(textWrap);
+  banner.appendChild(actions);
+  document.body.appendChild(banner);
+}
+
+function isIgnorableNoise(msg: string): boolean {
+  const lower = msg.toLowerCase();
+  return (
+    lower.includes('websocket') ||
+    lower.includes('resizeobserver loop') ||
+    lower.includes('script error.')
+  );
+}
+
+function installErrorBoundary(): void {
+  window.addEventListener('error', (event) => {
+    const msg = event.message || '';
+    if (!msg || isIgnorableNoise(msg)) return;
+    console.error('[Runtime Error]', event.error ?? msg);
+    showRuntimeErrorBanner('Some interactive features may be unavailable right now. You can reload the page or continue browsing.');
+  });
+
+  window.addEventListener('unhandledrejection', (event) => {
+    const reason = event.reason;
+    const msg = reason instanceof Error ? reason.message : String(reason ?? '');
+    if (!msg || isIgnorableNoise(msg)) return;
+    console.error('[Unhandled Rejection]', reason);
+    showRuntimeErrorBanner('A background action could not finish. Please check your connection or reload the page.');
+  });
+}
+
+function safeRun(label: string, fn: () => void): void {
+  try {
+    fn();
+  } catch (err) {
+    console.error(`[Startup: ${label}]`, err);
+    showRuntimeErrorBanner(`The "${label}" section could not initialize cleanly. The rest of the website remains available.`);
+  }
+}
+
+installErrorBoundary();
+
 document.addEventListener('DOMContentLoaded', () => {
-  wireConfigLinks();
-  renderServices();
-  populateServiceSelects();
-  renderPortfolio('all');
-  renderProcess();
-  renderReviewCriteria();
-  renderLocalReviews();
-  initHeaderAndDrawer();
-  initContactForm();
-  initReviewModal();
-  initGlobalListeners();
-  initScrollReveals();
+  try {
+    safeRun('Brand & Links', wireConfigLinks);
+    safeRun('Services', renderServices);
+    safeRun('Service Selectors', populateServiceSelects);
+    safeRun('Portfolio', () => renderPortfolio('all'));
+    safeRun('Products', renderProducts);
+    safeRun('Process', renderProcess);
+    safeRun('Reviews', renderReviewCriteria);
+    safeRun('Local Reviews', renderLocalReviews);
+    safeRun('Navigation', initHeaderAndDrawer);
+    safeRun('Contact Form', initContactForm);
+    safeRun('Feedback Modal', initReviewModal);
+    safeRun('Interactions', initGlobalListeners);
+    safeRun('Workspace', () => initPlatform(wireConfigLinks));
+    safeRun('Account', initAuthUi);
+    safeRun('Animations', initScrollReveals);
+    safeRun('Card Tilt', initSubtle3DTilt);
+  } finally {
+    dismissLoader();
+  }
 });

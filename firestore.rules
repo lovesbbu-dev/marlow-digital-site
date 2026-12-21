@@ -1,0 +1,116 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isValidEmail(email) {
+      return email is string
+        && email.size() >= 5
+        && email.size() <= 160
+        && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidUserCreate(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'emailVerified', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'phone', 'company', 'role', 'emailVerified', 'createdAt', 'updatedAt'])
+        && data.uid == userId
+        && data.uid == request.auth.uid
+        && data.displayName is string
+        && data.displayName.size() >= 2
+        && data.displayName.size() <= 100
+        && isValidEmail(data.email)
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 40))
+        && (!('company' in data) || (data.company is string && data.company.size() <= 120))
+        // Ordinary users can NEVER register themselves as admin.
+        && data.role == 'customer'
+        && data.emailVerified is bool
+        && data.emailVerified == request.auth.token.email_verified
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function isValidUserUpdate(data) {
+      return data.displayName is string
+        && data.displayName.size() >= 2
+        && data.displayName.size() <= 100
+        && (!('phone' in data) || (data.phone is string && data.phone.size() <= 40))
+        && (!('company' in data) || (data.company is string && data.company.size() <= 120))
+        && data.emailVerified is bool
+        && data.emailVerified == request.auth.token.email_verified
+        && data.updatedAt == request.time;
+    }
+
+    function isValidInquiryCreate(data) {
+      return data.keys().hasAll(['name', 'email', 'service', 'timeline', 'message', 'status', 'ownerId', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['name', 'email', 'service', 'timeline', 'message', 'status', 'ownerId', 'createdAt', 'updatedAt'])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && isValidEmail(data.email)
+        && data.service is string && data.service.size() >= 2 && data.service.size() <= 100
+        && data.timeline is string && data.timeline.size() <= 80
+        && data.message is string && data.message.size() >= 10 && data.message.size() <= 3000
+        && data.status == 'New'
+        && data.ownerId is string
+        && data.ownerId.size() <= 128
+        && ((isSignedIn() && data.ownerId == request.auth.uid) || (!isSignedIn() && data.ownerId == ''))
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    // Admin authorization markers are managed ONLY in Firebase Console.
+    match /admins/{adminId} {
+      allow get: if isVerified() && isValidId(adminId) && request.auth.uid == adminId;
+      allow list: if false;
+      allow write: if false;
+    }
+
+    // Customer profiles: PII isolated strictly to verified owner or verified admin.
+    match /users/{userId} {
+      allow create: if isSignedIn() && isValidId(userId) && request.auth.uid == userId && isValidUserCreate(request.resource.data, userId);
+      allow get: if isVerified() && isValidId(userId) && (request.auth.uid == userId || isAdmin());
+      allow list: if isAdmin();
+      allow update: if isVerified()
+        && isValidId(userId)
+        && request.auth.uid == userId
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName', 'phone', 'company', 'emailVerified', 'updatedAt'])
+        && isValidUserUpdate(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Website contact form inquiries: public create with strict bounds; read/manage restricted to admin or verified owner.
+    match /contactInquiries/{inquiryId} {
+      allow create: if isValidId(inquiryId) && isValidInquiryCreate(request.resource.data);
+      allow get: if isVerified() && isValidId(inquiryId) && (isAdmin() || (resource.data.ownerId != '' && resource.data.ownerId == request.auth.uid));
+      allow list: if isVerified() && (isAdmin() || (resource.data.ownerId != '' && resource.data.ownerId == request.auth.uid));
+      allow update: if isAdmin()
+        && isValidId(inquiryId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['New', 'In Review', 'Replied', 'Archived']
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin() && isValidId(inquiryId);
+    }
+
+    // Deny everything else by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

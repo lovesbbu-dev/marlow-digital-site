@@ -4,19 +4,13 @@
  */
 export const AGENCY_CONFIG = {
   brandName: 'Marlow Digital',
-  email: 'hello@marlowdigital.com',
-  /** Digits only with country code for wa.me links (replace with your live business number). */
-  whatsappNumber: '15550192834',
+  email: 'majidalik211@gmail.com',
+  /** Digits only with country code for wa.me links. */
+  whatsappNumber: '923273774080',
   /** Human-readable display string for the contact section. */
-  whatsappDisplay: '+1 (555) 019-2834',
+  whatsappDisplay: '+92 327 3774080',
   responseExpectation: 'Typical reply within one business day',
   serviceRegions: 'Serving businesses internationally across time zones',
-  social: {
-    linkedin: 'https://www.linkedin.com',
-    instagram: 'https://www.instagram.com',
-    youtube: 'https://www.youtube.com',
-    x: 'https://x.com',
-  },
 } as const;
 
 export function buildWhatsAppUrl(message: string): string {

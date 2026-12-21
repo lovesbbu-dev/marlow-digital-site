@@ -50,7 +50,7 @@
         "@type": "Organization",
         "name": "Marlow Digital",
         "description": "International full-service digital agency delivering video production, digital marketing, social media management, branding, website development, AI automation solutions, and e-commerce solutions.",
-        "email": "hello@marlowdigital.com",
+        "email": "majidalik211@gmail.com",
         "areaServed": "Worldwide",
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
@@ -71,23 +71,32 @@
     <link rel="stylesheet" href="/src/index.css" />
   </head>
   <body id="top">
+    <!-- Sleek Minimalist Opening Loader (auto-dismisses cleanly) -->
+    <div class="app-loader" id="app-loader" aria-hidden="true">
+      <div class="app-loader-inner">
+        <span class="app-loader-mark">Marlow Digital</span>
+        <div class="app-loader-track"><span class="app-loader-bar"></span></div>
+      </div>
+    </div>
+
     <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- Top Navigation Bar (Strict 3-Zone Contract) -->
     <header class="site-header" id="site-header">
       <div class="container header-inner">
-        <a href="#top" class="brand-wordmark">Marlow Digital</a>
+        <a href="#top" class="brand-wordmark" data-brand-text>Marlow Digital</a>
 
         <nav class="desktop-nav" aria-label="Primary navigation">
           <a href="#services" class="nav-link">Services</a>
           <a href="#portfolio" class="nav-link">Portfolio</a>
+          <a href="#products" class="nav-link">Products</a>
           <a href="#about" class="nav-link">About</a>
-          <a href="#testimonials" class="nav-link">Reviews</a>
           <a href="#contact" class="nav-link">Contact</a>
+          <button type="button" class="nav-link nav-link-btn" data-open-workspace="owner">Workspace</button>
         </nav>
 
         <div class="header-actions">
-          <a href="#contact" class="btn btn-primary btn-sm desktop-cta" data-focus-contact>Start a Project</a>
+          <button type="button" class="btn btn-primary btn-sm desktop-cta" data-open-auth="login" data-auth-btn-label>Sign In</button>
           <button
             type="button"
             class="mobile-menu-btn"
@@ -117,13 +126,16 @@
         <div class="mobile-drawer-links">
           <a href="#services" class="mobile-nav-link" data-close-drawer>Services</a>
           <a href="#portfolio" class="mobile-nav-link" data-close-drawer>Portfolio</a>
+          <a href="#products" class="mobile-nav-link" data-close-drawer>Products</a>
           <a href="#about" class="mobile-nav-link" data-close-drawer>About</a>
           <a href="#testimonials" class="mobile-nav-link" data-close-drawer>Reviews</a>
           <a href="#contact" class="mobile-nav-link" data-close-drawer>Contact</a>
+          <button type="button" class="mobile-nav-link mobile-nav-btn" data-close-drawer data-open-workspace="owner">Owner Console</button>
         </div>
         <div class="mobile-drawer-actions">
-          <a href="#contact" class="btn btn-primary btn-block" data-close-drawer data-focus-contact>Start a Project</a>
-          <a href="#" class="btn btn-outline btn-block" id="drawer-whatsapp-link" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
+          <button type="button" class="btn btn-primary btn-block" data-close-drawer data-open-auth="login" data-auth-btn-label>Sign In</button>
+          <a href="#contact" class="btn btn-outline btn-block" data-close-drawer data-focus-contact>Start a Project</a>
+          <a href="https://wa.me/923273774080" class="btn btn-outline btn-block" id="drawer-whatsapp-link" target="_blank" rel="noopener noreferrer">Message on WhatsApp</a>
         </div>
       </nav>
     </div>
@@ -134,7 +146,7 @@
         <div class="hero-media" aria-hidden="true">
           <img
             id="hero-image"
-            src=""
+            src="/src/assets/images/hero_agency_studio_1797874509889.jpg"
             alt=""
             class="hero-img"
             decoding="async"
@@ -157,7 +169,7 @@
 
           <div class="hero-cta-row reveal">
             <a href="#contact" class="btn btn-primary" data-focus-contact>Start a Project</a>
-            <a href="#services" class="btn btn-ghost">Explore Services</a>
+            <a href="#products" class="btn btn-ghost">Browse Products</a>
           </div>
         </div>
 
@@ -246,6 +258,27 @@
         </div>
       </section>
 
+      <!-- Products Section (Live Gumroad Digital Products) -->
+      <section class="section section-alt" id="products" aria-labelledby="products-title">
+        <div class="container">
+          <div class="section-header reveal">
+            <p class="section-kicker">Products</p>
+            <h2 id="products-title" class="section-title">
+              Ready-to-use digital products on Gumroad.
+            </h2>
+            <p class="section-lead">
+              Curated digital downloads including a beginner crochet pattern pack and
+              YouTube creator tools and business pack — plus one selected affiliate pick.
+            </p>
+          </div>
+
+          <div class="gumroad-grid" id="products-grid"></div>
+          <p class="products-disclosure reveal">
+            Affiliate pick: we may earn a commission if you buy through this link, at no extra cost to you.
+          </p>
+        </div>
+      </section>
+
       <!-- About Us Section -->
       <section class="section section-alt" id="about" aria-labelledby="about-title">
         <div class="container">
@@ -253,7 +286,7 @@
             <div class="about-media reveal">
               <img
                 id="about-image"
-                src=""
+                src="/src/assets/images/about_creative_workspace_1797874509748.jpg"
                 alt="Minimalist international design studio desk with cinema camera and sketchbook"
                 class="about-img"
                 loading="lazy"
@@ -357,7 +390,7 @@
 
               <div class="contact-channels">
                 <a
-                  href="#"
+                  href="https://wa.me/923273774080"
                   id="contact-whatsapp-btn"
                   class="channel-card channel-card-primary"
                   target="_blank"
@@ -370,7 +403,7 @@
                   </div>
                   <div class="channel-body">
                     <span class="channel-label">WhatsApp Direct</span>
-                    <span class="channel-value" id="display-whatsapp">+1 (555) 019-2834</span>
+                    <span class="channel-value" id="display-whatsapp">+92 327 3774080</span>
                   </div>
                   <span class="channel-action" aria-hidden="true">Message</span>
                 </a>
@@ -384,9 +417,9 @@
                   </div>
                   <div class="channel-body">
                     <span class="channel-label">Email Inquiry</span>
-                    <a href="#" id="contact-email-link" class="channel-value channel-email-link">hello@marlowdigital.com</a>
+                    <a href="mailto:majidalik211@gmail.com" id="contact-email-link" class="channel-value channel-email-link">majidalik211@gmail.com</a>
                   </div>
-                  <button type="button" class="btn-inline" id="copy-email-btn">Copy</button>
+                  <button type="button" class="btn-inline" id="copy-email-btn" aria-live="polite">Copy</button>
                 </div>
               </div>
 
@@ -468,7 +501,7 @@
                 </div>
               </form>
 
-              <div class="form-success" id="form-success" hidden tabindex="-1">
+              <div class="form-success" id="form-success" hidden tabindex="-1" role="status" aria-live="polite">
                 <div class="success-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="20 6 9 17 4 12"></polyline>
@@ -477,8 +510,8 @@
                 <h3 class="success-title">Your inquiry is ready to send.</h3>
                 <p class="success-desc" id="success-summary"></p>
                 <div class="success-actions">
-                  <a href="#" id="send-via-email" class="btn btn-primary">Send via Email</a>
-                  <a href="#" id="send-via-whatsapp" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>
+                  <a href="mailto:majidalik211@gmail.com" id="send-via-email" class="btn btn-primary">Send via Email</a>
+                  <a href="https://wa.me/923273774080" id="send-via-whatsapp" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Send via WhatsApp</a>
                 </div>
                 <button type="button" class="btn-inline success-reset" id="reset-contact-form">
                   Edit inquiry details
@@ -507,6 +540,7 @@
             <ul class="footer-links">
               <li><a href="#services">Services</a></li>
               <li><a href="#portfolio">Portfolio</a></li>
+              <li><a href="#products">Products</a></li>
               <li><a href="#about">About</a></li>
               <li><a href="#testimonials">Reviews</a></li>
               <li><a href="#contact">Contact</a></li>
@@ -519,6 +553,7 @@
               <li><a href="#services" data-select-service="video-production">Video Editing &amp; Production</a></li>
               <li><a href="#services" data-select-service="website-development">Website Development</a></li>
               <li><a href="#services" data-select-service="digital-marketing">Digital Marketing</a></li>
+              <li><a href="#services" data-select-service="social-media">Social Media Management</a></li>
               <li><a href="#services" data-select-service="branding-design">Branding &amp; Graphic Design</a></li>
               <li><a href="#services" data-select-service="ai-automation">AI Automation Solutions</a></li>
               <li><a href="#services" data-select-service="ecommerce">E-commerce Solutions</a></li>
@@ -528,8 +563,8 @@
           <div class="footer-col">
             <h3 class="footer-heading">Direct Contact</h3>
             <ul class="footer-links">
-              <li><a href="#" id="footer-email-link">hello@marlowdigital.com</a></li>
-              <li><a href="#" id="footer-whatsapp-link" target="_blank" rel="noopener noreferrer">WhatsApp Message</a></li>
+              <li><a href="mailto:majidalik211@gmail.com" id="footer-email-link">majidalik211@gmail.com</a></li>
+              <li><a href="https://wa.me/923273774080" id="footer-whatsapp-link" target="_blank" rel="noopener noreferrer">WhatsApp Message</a></li>
               <li><a href="#contact" data-focus-contact>Start a Project</a></li>
             </ul>
           </div>
@@ -546,7 +581,7 @@
 
     <!-- Subtle Floating WhatsApp Quick Action -->
     <a
-      href="#"
+      href="https://wa.me/923273774080"
       id="floating-whatsapp"
       class="floating-whatsapp"
       target="_blank"
@@ -617,11 +652,59 @@
           </div>
           <div class="form-actions-inline">
             <button type="submit" class="btn btn-primary">Save Local Preview</button>
-            <a href="#" id="review-email-send" class="btn btn-outline">Send via Email</a>
+            <a href="mailto:majidalik211@gmail.com" id="review-email-send" class="btn btn-outline">Send via Email</a>
           </div>
         </form>
       </div>
     </div>
+
+    <!-- Digital Business Management Workspace Shell (Local Mode) -->
+    <section
+      class="workspace-shell"
+      id="workspace-shell"
+      role="region"
+      aria-label="Marlow Digital Business Management Workspace"
+      hidden
+    ></section>
+
+    <!-- Reusable Workspace Item / Form Modal -->
+    <div class="modal" id="ws-modal" role="dialog" aria-modal="true" aria-labelledby="ws-modal-title" hidden>
+      <div class="modal-backdrop" data-close-ws-modal></div>
+      <div class="modal-panel modal-panel-sm">
+        <button type="button" class="modal-close" aria-label="Close dialog" data-close-ws-modal>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+        <div id="ws-modal-content"></div>
+      </div>
+    </div>
+
+    <!-- Reusable Confirmation Modal (No window.confirm/alert) -->
+    <div class="modal" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+      <div class="modal-backdrop" data-close-confirm></div>
+      <div class="modal-panel modal-panel-xs">
+        <h3 id="confirm-modal-title" class="modal-title">Confirm Action</h3>
+        <p class="modal-lead" id="confirm-modal-message"></p>
+        <div class="form-actions-inline">
+          <button type="button" class="btn btn-danger" id="confirm-modal-accept">Confirm</button>
+          <button type="button" class="btn btn-outline" data-close-confirm>Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Firebase Authentication & Protected Dashboard Shell -->
+    <section
+      class="workspace-shell auth-shell"
+      id="auth-shell"
+      role="region"
+      aria-label="Marlow Digital Account and Protected Dashboard"
+      hidden
+    ></section>
+
+    <!-- Toast Notifications -->
+    <div class="toast-root" id="toast-root" role="status" aria-live="polite"></div>
 
     <script type="module" src="/src/index.ts"></script>
   </body>

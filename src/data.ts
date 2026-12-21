@@ -355,3 +355,71 @@ export const REVIEW_CRITERIA: ReviewCriteria[] = [
       'Whether files, credentials, documentation, and live deployments arrived organized and ready for ongoing use.',
   },
 ];
+
+export interface GumroadProduct {
+  index: string;
+  name: string;
+  price: string;
+  description: string;
+  url: string;
+  imageUrl?: string;
+  imageAlt?: string;
+}
+
+export interface AffiliatePick {
+  label: string;
+  name: string;
+  description: string;
+  priceText: string;
+  ctaLabel: string;
+  url: string;
+}
+
+export const GUMROAD_PRODUCTS: GumroadProduct[] = [
+  {
+    index: '01',
+    name: 'Hugging Dolls & Floral Alphabet Keychain — Crochet Pattern Pack (PDF, Beginner Friendly, A–Z Letter Charts)',
+    price: '$4.99',
+    description:
+      'Beginner-friendly PDF crochet pattern pack with A–Z letter charts for hugging dolls and floral alphabet keychains.',
+    url: 'https://majidalik7.gumroad.com/l/jvseph',
+    imageUrl: 'https://public-files.gumroad.com/qmf9vuoaivle4opi2jt7xbg9kcgv',
+    imageAlt:
+      'Cover image for Hugging Dolls and Floral Alphabet Keychain crochet pattern pack showing handmade crocheted hugging dolls and floral alphabet keychains',
+  },
+  {
+    index: '02',
+    name: 'Complete Faceless YouTube Creator Business Pack — 365-Day Content Calendar, Hooks, Money Tracker, CV Template & More',
+    price: '$100',
+    description:
+      'Complete business pack for faceless YouTube creators featuring a 365-day content calendar, hooks, money tracker, CV template, and more.',
+    url: 'https://majidalik7.gumroad.com/l/uiazq',
+  },
+  {
+    index: '03',
+    name: 'YouTube Creator Money & Content Tracker Spreadsheet — Income, Expenses & Video Tracker',
+    price: '$13',
+    description:
+      'Spreadsheet for YouTube creators to track income, expenses, and video content.',
+    url: 'https://majidalik7.gumroad.com/l/flkpc',
+  },
+];
+
+export const AFFILIATE_PICKS: AffiliatePick[] = [
+  {
+    label: 'Affiliate Pick',
+    name: "CURREN 8452 Ultra-Thin Minimalist Men's Watch",
+    description: "Ultra-thin minimalist men's watch.",
+    priceText: 'See current price on AliExpress',
+    ctaLabel: 'View on AliExpress',
+    url: 'https://s.click.aliexpress.com/e/_c4BujEdj',
+  },
+  {
+    label: 'Affiliate Pick',
+    name: 'Armaf Club De Nuit Intense Eau De Parfum for Men, 105ml',
+    description: "Men's eau de parfum, 105ml.",
+    priceText: 'USD 17.51 · price may change',
+    ctaLabel: 'View on AliExpress',
+    url: 'https://s.click.aliexpress.com/e/_c3ihbmvJ',
+  },
+];
